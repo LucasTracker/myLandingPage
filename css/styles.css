@@ -346,7 +346,8 @@ a:focus-visible {
   }
 }
 
-.project-card:hover {
+.project-card:hover,
+.research-card:hover {
   background-color: var(--color-surface-mid);
   border-color: var(--color-glass-border-hover);
   box-shadow:
@@ -463,6 +464,13 @@ a:focus-visible {
   justify-content: center;
   text-align: center;
   gap: var(--gutter-md);
+  transform-origin: center center;
+  will-change: transform;
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    border-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state),
+    box-shadow var(--duration-state) var(--ease-state);
 }
 
 .research-icon {
