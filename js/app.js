@@ -23,6 +23,8 @@
       metaDescription:
         'Portfólio de Lucas Souza — Engenheiro de IA e Pesquisador de LLMs. Eficiência em criação de plataformas e pesquisas voltadas a Inteligência Artificial.',
       langSwitcherAria: 'Seletor de idioma',
+      'intro.ariaLabel': 'Introdução',
+      'intro.status': 'Verificação concluída',
       'hero.subtitle': 'ENGENHEIRO DE IA & PESQUISADOR DE LLMs',
       'hero.heading':
         'Eficiência em criação de plataformas e pesquisas voltadas a Inteligência Artificial.',
@@ -57,6 +59,8 @@
       metaDescription:
         'Portfolio of Lucas Souza — AI Engineer & LLM Researcher. Efficiency in building platforms and research focused on Artificial Intelligence.',
       langSwitcherAria: 'Language switcher',
+      'intro.ariaLabel': 'Introduction',
+      'intro.status': 'Verification complete',
       'hero.subtitle': 'AI ENGINEER & LLM RESEARCHER',
       'hero.heading':
         'Efficiency in building platforms and research focused on Artificial Intelligence.',
@@ -172,8 +176,59 @@
     return 'pt';
   }
 
+  function initIntro() {
+    const overlay = document.getElementById('intro-overlay');
+    if (!overlay) return;
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem('lucas_intro_played') === 'true';
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    if (alreadyPlayed || prefersReduced) {
+      overlay.classList.add('is-hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('lucas_intro_played', 'true');
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    let dismissed = false;
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      overlay.classList.add('is-leaving');
+      window.removeEventListener('keydown', onKeyDown);
+      window.setTimeout(() => {
+        overlay.classList.add('is-hidden');
+        overlay.setAttribute('aria-hidden', 'true');
+      }, 600);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') dismissIntro();
+    }
+
+    overlay.addEventListener('click', dismissIntro, { once: true });
+    window.addEventListener('keydown', onKeyDown);
+
+    // Wait for avatar + name + verification checkmark sequence to finish
+    window.setTimeout(dismissIntro, 2100);
+  }
+
   applyLinks();
   applyLanguage(resolveInitialLanguage(), false);
+  initIntro();
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
