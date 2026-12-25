@@ -611,7 +611,8 @@ a:focus-visible {
 }
 
 .project-card:hover,
-.research-card:hover {
+.research-card:hover,
+.client-card:hover {
   background-color: var(--color-surface-mid);
   border-color: var(--color-glass-border-hover);
   box-shadow:
@@ -782,14 +783,13 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
   transition:
     background-color var(--duration-state) var(--ease-state),
-    border-color var(--duration-state) var(--ease-state);
-}
-
-.client-card:hover {
-  background-color: var(--color-surface-mid);
-  border-color: rgba(245, 245, 247, 0.2);
+    border-color var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state),
+    box-shadow var(--duration-state) var(--ease-state);
 }
 
 .client-card--span-mobile {
