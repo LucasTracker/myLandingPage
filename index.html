@@ -21,8 +21,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="css/styles.min.css">
+  <script>try{if(sessionStorage.getItem('lucas_intro_played')==='true')document.documentElement.classList.add('intro-skip')}catch(e){}</script>
 </head>
 <body>
+  <!-- Intro Animation Overlay (plays once per session) -->
+  <div id="intro-overlay" class="intro-overlay" aria-label="Introdução" data-i18n-aria-label="intro.ariaLabel">
+    <div aria-hidden="true" class="intro-glow"></div>
+    <div class="intro-content">
+      <div class="intro-avatar-wrap">
+        <div aria-hidden="true" class="intro-ring"></div>
+        <div class="intro-avatar-frame glass-surface">
+          <img
+            src="assets/portrait.webp"
+            alt="Lucas Souza"
+            class="intro-avatar-img"
+            width="192"
+            height="192"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      </div>
+
+      <div class="intro-meta">
+        <p class="intro-name">Lucas Souza</p>
+        <div role="status" aria-live="polite" class="intro-status glass-surface">
+          <svg class="intro-status-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" class="intro-circle"></circle>
+            <path d="M7.5 12.5L10.5 15.5L16.5 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="intro-check"></path>
+          </svg>
+          <span class="intro-status-text" data-i18n="intro.status">Verificação concluída</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="page-shell">
     <!-- Subtle monochrome ambient depth for liquid glass refraction -->
     <div aria-hidden="true" class="ambient-glow ambient-glow--top"></div>
