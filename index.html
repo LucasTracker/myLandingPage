@@ -64,7 +64,16 @@
     <main id="top" class="container">
       <!-- Hero Section -->
       <section aria-labelledby="hero-heading" class="hero">
-        <div class="lang-bar">
+        <header class="top-bar">
+          <div id="visitor-badge" class="visitor-badge glass-surface" aria-live="polite">
+            <svg class="visitor-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"></circle>
+            </svg>
+            <span id="visitor-count" class="visitor-count">—</span>
+            <span id="visitor-label" class="visitor-label" data-i18n="visitors.label">visitantes</span>
+          </div>
+
           <div role="group" aria-label="Seletor de idioma" data-i18n-aria-label="langSwitcherAria" class="lang-switcher glass-surface">
             <button type="button" data-lang="en" aria-pressed="false" class="lang-btn">
               <svg class="lang-flag" viewBox="0 0 24 24" aria-hidden="true">
@@ -92,7 +101,7 @@
               <span>Português</span>
             </button>
           </div>
-        </div>
+        </header>
 
         <div class="hero-grid">
           <div class="hero-copy">
