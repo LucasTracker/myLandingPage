@@ -25,6 +25,8 @@
       langSwitcherAria: 'Seletor de idioma',
       'intro.ariaLabel': 'Introdução',
       'intro.status': 'Verificação concluída',
+      'visitors.label': 'visitantes',
+      'visitors.labelSingular': 'visitante',
       'hero.subtitle': 'ENGENHEIRO DE IA & PESQUISADOR DE LLMs',
       'hero.heading':
         'Eficiência em criação de plataformas e pesquisas voltadas a Inteligência Artificial.',
@@ -61,6 +63,8 @@
       langSwitcherAria: 'Language switcher',
       'intro.ariaLabel': 'Introduction',
       'intro.status': 'Verification complete',
+      'visitors.label': 'visitors',
+      'visitors.labelSingular': 'visitor',
       'hero.subtitle': 'AI ENGINEER & LLM RESEARCHER',
       'hero.heading':
         'Efficiency in building platforms and research focused on Artificial Intelligence.',
@@ -109,9 +113,72 @@
     });
   }
 
+  let currentLang = 'pt';
+  let currentVisitorCount = null;
+
+  function renderVisitorCount() {
+    const countEl = document.getElementById('visitor-count');
+    const labelEl = document.getElementById('visitor-label');
+    if (!countEl || currentVisitorCount === null) return;
+
+    const copy = TRANSLATIONS[currentLang] || TRANSLATIONS.pt;
+    const locale = currentLang === 'pt' ? 'pt-BR' : 'en-US';
+    countEl.textContent = new Intl.NumberFormat(locale).format(currentVisitorCount);
+    if (labelEl) {
+      labelEl.textContent =
+        currentVisitorCount === 1
+          ? copy['visitors.labelSingular']
+          : copy['visitors.label'];
+    }
+  }
+
+  function initVisitorCounter() {
+    const badge = document.getElementById('visitor-badge');
+    const countEl = document.getElementById('visitor-count');
+    if (!badge || !countEl) return;
+
+    const KEY = 'lucastracker-mylandingpage-visits';
+    const SESSION_FLAG = 'lucas_visit_counted';
+    let alreadyCounted = false;
+
+    try {
+      alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === 'true';
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    const action = alreadyCounted ? 'get' : 'hit';
+    const url = `https://countapi.mileshilliard.com/api/v1/${action}/${KEY}`;
+
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (typeof data.value !== 'number') {
+          throw new Error('Invalid counter payload');
+        }
+        currentVisitorCount = data.value;
+        renderVisitorCount();
+
+        if (!alreadyCounted) {
+          try {
+            sessionStorage.setItem(SESSION_FLAG, 'true');
+          } catch (_) {
+            // Ignore storage errors
+          }
+        }
+      })
+      .catch(() => {
+        badge.hidden = true;
+      });
+  }
+
   function applyLanguage(lang, persist) {
     const copy = TRANSLATIONS[lang] || TRANSLATIONS.pt;
     const activeLang = TRANSLATIONS[lang] ? lang : 'pt';
+    currentLang = activeLang;
 
     document.documentElement.lang = copy.htmlLang;
     document.title = copy.pageTitle;
@@ -159,6 +226,8 @@
         // Ignore storage errors in restricted contexts
       }
     }
+
+    renderVisitorCount();
   }
 
   function resolveInitialLanguage() {
@@ -216,6 +285,7 @@
   applyLinks();
   applyLanguage(resolveInitialLanguage(), false);
   initIntro();
+  initVisitorCounter();
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
