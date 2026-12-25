@@ -380,9 +380,46 @@ a:focus-visible {
   gap: var(--gutter-lg);
 }
 
-.lang-bar {
+.top-bar {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+}
+
+.visitor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gutter-xs);
+  border-radius: var(--radius-full);
+  border-color: var(--color-glass-border-strong);
+  padding: var(--gutter-xs) var(--gutter-md);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.visitor-badge[hidden] {
+  display: none;
+}
+
+.visitor-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.visitor-count {
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-label {
+  color: var(--color-on-surface-variant);
 }
 
 .lang-switcher {
