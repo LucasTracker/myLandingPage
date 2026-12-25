@@ -184,23 +184,10 @@
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let alreadyPlayed = false;
-    try {
-      alreadyPlayed = sessionStorage.getItem('lucas_intro_played') === 'true';
-    } catch (_) {
-      // Ignore storage errors
-    }
-
-    if (alreadyPlayed || prefersReduced) {
+    if (prefersReduced) {
       overlay.classList.add('is-hidden');
       overlay.setAttribute('aria-hidden', 'true');
       return;
-    }
-
-    try {
-      sessionStorage.setItem('lucas_intro_played', 'true');
-    } catch (_) {
-      // Ignore storage errors
     }
 
     let dismissed = false;
